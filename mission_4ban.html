@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>범계중 3학년 4반 · 대학로 탐방 미션지</title>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap');
+:root {
+  --sky:#e8f4fd; --mint:#d4f5e9; --lemon:#fff9d6; --peach:#ffe8d6; --rose:#ffe0e8;
+  --blue:#4a90d9; --green:#3dba7a; --orange:#ff7b35; --purple:#8b6fd4; --pink:#f06292; --red:#e05252;
+  --ink:#2d2d2d; --muted:#888; --white:#ffffff; --border:rgba(0,0,0,.08);
+  --gold:#ffb830;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{
+  background:linear-gradient(135deg,#fce4f0 0%,#e8f4fd 40%,#d4f5e9 100%);
+  background-attachment:fixed;
+  font-family:'Noto Sans KR',sans-serif;color:var(--ink);font-size:15px;line-height:1.6;min-height:100vh;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:-1;
+  background-image:radial-gradient(circle,rgba(255,184,48,.25) 1.5px,transparent 1.5px);
+  background-size:28px 28px;pointer-events:none;
+}
+/* 탭 */
+.tab-nav{position:sticky;top:0;z-index:200;background:#fff;display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:3px solid var(--gold);box-shadow:0 3px 12px rgba(0,0,0,.08);}
+.tab-nav::-webkit-scrollbar{display:none;}
+.tab-btn{flex:0 0 auto;padding:13px 20px;background:none;border:none;color:#bbb;font-family:'Gaegu',cursive;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-3px;transition:all .2s;}
+.tab-btn:hover{color:var(--orange);}
+.tab-btn.active{color:var(--orange);border-bottom-color:var(--orange);background:#fff8f0;}
+/* 페이지 */
+.page{display:none;max-width:680px;margin:0 auto;padding:20px 14px 80px;}
+.page.active{display:block;animation:fadeUp .35s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+/* 표지 */
+.cover-top{background:linear-gradient(135deg,#ff9a6c 0%,#ff6b9d 60%,#c44dff 100%);border-radius:20px 20px 0 0;padding:32px 24px 28px;position:relative;overflow:hidden;}
+.cover-top::before{content:'🌸✨🗺️⭐🎒';position:absolute;top:10px;right:14px;font-size:22px;letter-spacing:4px;opacity:.55;}
+.cover-top::after{content:'';position:absolute;bottom:-24px;left:-10px;width:110%;height:48px;background:#fff;border-radius:50% 50% 0 0/100% 100% 0 0;}
+.cover-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.28);backdrop-filter:blur(6px);border:1.5px solid rgba(255,255,255,.5);color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;padding:5px 13px;border-radius:20px;margin-bottom:14px;}
+.cover-title{font-family:'Gaegu',cursive;font-size:clamp(32px,9vw,56px);color:#fff;line-height:1.1;text-shadow:2px 3px 0 rgba(0,0,0,.15);}
+.cover-title em{color:#fff9a0;font-style:normal;}
+.cover-body{background:#fff;border:2.5px solid rgba(255,107,157,.2);border-top:none;border-radius:0 0 20px 20px;box-shadow:0 8px 32px rgba(196,77,255,.12);padding:28px 20px;}
+/* 정보 그리드 */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;}
+.info-item{background:linear-gradient(135deg,#fefefe,#faf8ff);border:2px solid #e0d8f0;padding:12px 14px;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,.04);}
+.info-label{font-size:10px;letter-spacing:.1em;color:var(--purple);font-weight:700;margin-bottom:5px;}
+.info-val{font-size:14px;font-weight:500;}
+.info-val input,.info-val select{width:100%;border:none;background:transparent;font-family:'Noto Sans KR',sans-serif;font-size:14px;font-weight:500;color:var(--ink);outline:none;border-bottom:2px dashed #e0d8f0;padding:2px 0;}
+/* 코스 박스 */
+.course-box{background:linear-gradient(135deg,#fff8f0,#fff4e8);border:2.5px solid var(--orange);border-radius:16px;padding:16px;margin-bottom:16px;}
+.course-box-title{font-family:'Gaegu',cursive;font-size:15px;font-weight:700;color:var(--orange);margin-bottom:10px;}
+.course-flow{display:flex;flex-wrap:wrap;gap:5px;align-items:center;}
+.c-stop{background:var(--ink);color:#fff;padding:4px 11px;border-radius:20px;font-size:11px;white-space:nowrap;box-shadow:0 2px 4px rgba(0,0,0,.15);}
+.c-stop.s{background:linear-gradient(135deg,#3dba7a,#2da86a);}
+.c-stop.e{background:linear-gradient(135deg,#e05252,#c43d3d);}
+.c-arr{color:var(--gold);font-size:14px;}
+/* 규칙 */
+.rules-box{background:linear-gradient(135deg,#fff9f0,#fff4e8);border:2px dashed var(--orange);border-radius:16px;padding:14px 16px;margin-top:14px;}
+.rules-title{font-family:'Gaegu',cursive;font-size:15px;font-weight:700;color:var(--orange);margin-bottom:8px;}
+.rules-list{list-style:none;}
+.rules-list li{font-size:13px;padding:3px 0 3px 18px;position:relative;line-height:1.6;}
+.rules-list li::before{content:'🍀';position:absolute;left:0;font-size:11px;top:5px;}
+/* 지도 링크 */
+.link-btn{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#e8f4ff,#d6ebff);border:2px solid #b8d9ff;color:var(--blue);border-radius:12px;padding:11px 15px;width:100%;margin-top:8px;font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;transition:all .2s;box-shadow:0 2px 6px rgba(74,144,217,.1);}
+.link-btn:hover{transform:translateY(-2px);box-shadow:0 5px 16px rgba(74,144,217,.2);}
+.link-btn .li{font-size:18px;flex-shrink:0;}.link-btn .lt{flex:1;text-align:left;}.link-btn .la{font-size:14px;opacity:.6;}
+/* 섹션 헤더 */
+.sec-hdr{display:flex;align-items:center;gap:10px;margin:24px 0 14px;padding:10px 16px;background:linear-gradient(135deg,#fff9f0,#fff4e8);border-radius:14px;border-left:5px solid var(--orange);box-shadow:0 2px 8px rgba(255,123,53,.1);}
+.sec-num{font-family:'Gaegu',cursive;font-size:26px;color:var(--orange);line-height:1;}
+.sec-name{font-family:'Gaegu',cursive;font-size:19px;font-weight:700;color:var(--ink);}
+.sec-pts{margin-left:auto;font-size:12px;color:var(--muted);font-weight:600;}
+/* 미션 카드 */
+.mcard{background:#fff;border:2px solid #e0d8f0;border-radius:18px;margin-bottom:14px;box-shadow:0 4px 16px rgba(0,0,0,.06);overflow:hidden;transition:transform .15s,box-shadow .15s;}
+.mcard:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.1);}
+.mcard-hdr{padding:12px 18px;display:flex;align-items:center;gap:10px;}
+.mcard:has(.t-photo) .mcard-hdr{background:linear-gradient(135deg,#fff0f8,#ffe8f4);}
+.mcard:has(.t-history) .mcard-hdr{background:linear-gradient(135deg,#fff8e8,#fff0d4);}
+.mcard:has(.t-quiz) .mcard-hdr{background:linear-gradient(135deg,#f0f4ff,#e8edff);}
+.mcard-num{font-family:'Gaegu',cursive;font-size:22px;color:var(--ink);width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;background:rgba(255,255,255,.7);box-shadow:0 2px 6px rgba(0,0,0,.08);}
+.mcard-title{color:var(--ink);font-weight:700;font-size:14px;flex:1;}
+.tag{font-size:11px;padding:4px 10px;border-radius:20px;font-weight:700;white-space:nowrap;}
+.t-photo{background:#ffe0ef;color:#d4307a;}
+.t-history{background:#ffe8cc;color:#c46000;}
+.t-quiz{background:#dde8ff;color:#3355cc;}
+.mcard-body{padding:14px 18px 18px;}
+/* 역사 박스 */
+.hist-box{background:linear-gradient(135deg,#fffbf0,#fff8e8);border-left:4px solid var(--gold);border-radius:0 12px 12px 0;padding:12px 15px;margin-bottom:12px;font-size:13.5px;line-height:1.85;color:#3a3020;box-shadow:inset 0 0 0 1px rgba(255,184,48,.15);}
+.hist-label{font-size:13px;letter-spacing:.06em;color:#b07800;font-weight:700;margin-bottom:6px;font-family:'Gaegu',cursive;}
+/* 미션 리스트 */
+.mlist{list-style:none;margin-top:4px;}
+.mlist li{padding:9px 0 9px 26px;position:relative;font-size:13.5px;border-bottom:1.5px dashed #ede8f8;line-height:1.6;}
+.mlist li:last-child{border-bottom:none;}
+.mlist li::before{content:attr(data-i);position:absolute;left:0;top:9px;font-size:15px;}
+/* 사진 업로드 */
+.upload-area{margin-top:12px;border:2.5px dashed #ffc0dc;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#fff5f9,#fff0f5);}
+.upload-lbl{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 16px;cursor:pointer;gap:6px;}
+.upload-lbl:hover{background:rgba(255,192,220,.15);}
+.u-icon{font-size:34px;animation:bounce 1.8s ease infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.u-text{font-size:13px;color:#c060a0;text-align:center;line-height:1.5;font-weight:500;}
+.u-text strong{color:var(--pink);}
+.upload-input{display:none;}
+.preview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px;}
+.preview-item{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#f0e8f8;}
+.preview-item img{width:100%;height:100%;object-fit:cover;}
+.preview-del{position:absolute;top:4px;right:4px;background:rgba(224,82,82,.85);color:#fff;border:none;border-radius:50%;width:22px;height:22px;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.upload-count{font-size:11px;color:var(--pink);font-weight:700;padding:0 10px 8px;text-align:right;}
+/* 퀴즈 */
+.quiz-q{font-family:'Gaegu',cursive;font-size:16px;font-weight:700;margin-bottom:12px;line-height:1.6;}
+.quiz-opts{list-style:none;}
+.quiz-opts li{padding:11px 14px;margin-bottom:8px;border:2.5px solid #e8e0f8;border-radius:12px;background:linear-gradient(135deg,#fafaff,#f5f2ff);cursor:pointer;display:flex;align-items:center;gap:10px;font-size:14px;transition:all .2s;}
+.quiz-opts li:hover{border-color:var(--purple);transform:translateX(4px);}
+.quiz-opts li input[type=radio]{accent-color:var(--purple);width:17px;height:17px;flex-shrink:0;}
+.quiz-opts li.correct{border-color:var(--green)!important;background:linear-gradient(135deg,#edfbf4,#d4f5e8)!important;color:#1a7a4a;font-weight:700;}
+.quiz-opts li.wrong{border-color:var(--red)!important;background:linear-gradient(135deg,#fff0f0,#ffe8e8)!important;color:#aa2222;text-decoration:line-through;}
+.quiz-result{display:none;margin-top:10px;padding:12px 15px;border-radius:12px;font-size:14px;font-weight:700;line-height:1.6;animation:popIn .25s ease;}
+@keyframes popIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.quiz-result.ok{display:block;background:linear-gradient(135deg,#edfbf4,#d4f5e8);border:2px solid var(--green);color:#1a7a4a;}
+.quiz-result.bad{display:block;background:linear-gradient(135deg,#fff0f0,#ffe8e8);border:2px solid var(--red);color:#aa2222;}
+/* 시각 */
+.time-row{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:10px;color:var(--muted);background:#fafaff;padding:8px 12px;border-radius:10px;border:1.5px dashed #e0d8f8;}
+/* 범계역 도착 */
+.arrive-box{background:linear-gradient(135deg,#fff5f9,#ffe8f4);border:2.5px dashed var(--pink);border-radius:14px;overflow:hidden;}
+@media(max-width:420px){.info-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('cover',this)">📋 표지</button>
+  <button class="tab-btn" onclick="showTab('c2',this)">🟢 미션</button>
+</nav>
+
+<div class="page active" id="cover">
+  <div class="cover-top">
+    <div class="cover-badge">범계중학교 · 3학년 4반 · 🟢 코스 2</div>
+    <div class="cover-title">대학로<br><em>탐방</em> 미션지</div>
+  </div>
+  <div class="cover-body">
+    <div class="info-grid">
+      <div class="info-item" style="grid-column:1/-1">
+        <div class="info-label">학교 / 학년 / 반</div>
+        <div class="info-val">범계중학교 3학년 <strong style="color:var(--orange)">4반</strong></div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">모둠 번호</div>
+        <div class="info-val">
+          <select>
+            <option value="">선택</option>
+            <option>1모둠</option><option>2모둠</option><option>3모둠</option>
+            <option>4모둠</option><option>5모둠</option><option>6모둠</option>
+          </select>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">✏️ 내 이름</div>
+        <div class="info-val"><input type="text" placeholder="본인 이름을 입력하세요"></div>
+      </div>
+    </div>
+
+    <div class="course-box">
+      <div class="course-box-title">📍 우리 반 탐방 코스</div>
+      <div class="course-flow">
+        <span class="c-stop s">한예극장</span>
+          <span class="c-arr">→</span>
+          <span class="c-stop">김상옥 열사 동상</span>
+          <span class="c-arr">→</span>
+          <span class="c-stop">명륜당</span>
+          <span class="c-arr">→</span>
+          <span class="c-stop">점심식사</span>
+          <span class="c-arr">→</span>
+          <span class="c-stop">마로니에공원</span>
+          <span class="c-arr">→</span>
+          <span class="c-stop e">범계역</span>
+      </div>
+    </div>
+
+    <div class="rules-box">
+      <div class="rules-title">📌 미션 수행 규칙</div>
+      <ul class="rules-list">
+        <li>모든 미션은 <strong>모둠원 전원이 함께</strong> 수행합니다.</li>
+        <li>📸 사진은 현장에서 즉시 찍고 <strong>이 페이지에 바로 업로드</strong>하세요.</li>
+        <li>🔍 파란색 버튼은 역사 정보 검색 링크입니다.</li>
+        <li>❓ <strong>퀴즈</strong>는 각 장소 미션에서 보기를 탭하면 즉시 정답이 표시됩니다.</li>
+        <li>📝 각 장소 완료 후 <strong>초록색 구글 폼 제출 버튼</strong>을 눌러 결과를 제출하세요.</li>
+      </ul>
+    </div>
+
+    <div style="margin-top:16px">
+      <div class="info-label" style="margin-bottom:10px;color:var(--blue)">🗺️ 현장 지도 바로가기</div>
+      <a class="link-btn" href="https://map.naver.com/p/search/%EB%AA%85%EB%A5%9C%EB%8B%B9%20%EC%84%B1%EA%B7%A0%EA%B4%80%EB%8C%80" target="_blank">
+        <span class="li">🗺️</span><span class="lt">명륜당 지도 보기</span><span class="la">↗</span>
+      </a>
+      <a class="link-btn" href="https://map.naver.com/p/search/%ED%95%9C%EC%98%88%EA%B7%B9%EC%9E%A5%20%EB%8C%80%ED%95%99%EB%A1%9C" target="_blank">
+        <span class="li">🗺️</span><span class="lt">한예극장 지도 보기</span><span class="la">↗</span>
+      </a>
+      <a class="link-btn" href="https://map.naver.com/p/search/%EA%B9%80%EC%83%81%EC%98%A5%20%EC%9D%98%EA%B1%B0%20%EB%8F%99%EC%83%81%20%EC%A2%85%EB%A1%9C" target="_blank">
+        <span class="li">🗺️</span><span class="lt">김상옥 열사 동상 지도 보기</span><span class="la">↗</span>
+      </a>
+    
+      <div class="info-label" style="margin-bottom:10px;color:#e05252;margin-top:18px">📝 미션 완료 제출</div>
+      <a class="link-btn" href="https://docs.google.com/forms/d/1KhwjgbxxK-iF2A9Tfn82k53fyccoKjMdTzz6OitDa6k/viewform" target="_blank" style="background:linear-gradient(135deg,#e8fff2,#d4f5e8);border-color:#a8e8cb;color:#2a5c3f;">
+        <span class="li">📝</span>
+        <span class="lt"><strong>구글 폼으로 미션 제출하기</strong> (장소별 완료 시마다)</span>
+        <span class="la">↗</span>
+      </a>
+      <p style="font-size:11px;color:#bbb;margin-top:6px;margin-bottom:4px">* 각 장소 미션 완료 후 반·모둠번호·이름·장소·사진·퀴즈 정답을 입력해 제출하세요.</p>
+    </div>
+  </div>
+</div>
+
+
+<div class="page active" id="c2">
+
+  <div class="sec-hdr"><div class="sec-num">①</div><div class="sec-name">한예극장 출발</div><div class="sec-pts">10점</div></div>
+
+  <div class="mcard">
+    <div class="mcard-hdr"><div class="mcard-num">M1</div><div class="mcard-title">출발 인증 단체사진</div><span class="tag t-photo">📷 사진</span></div>
+    <div class="mcard-body">
+      <p style="font-size:13px;color:#555;margin-bottom:4px">한예극장 <strong>건물·간판이 보이도록</strong> 모둠원 전원이 함께 찍으세요!</p>
+      <div class="upload-area" id="ua-c2-0">
+        <label class="upload-lbl" for="fi-c2-0">
+          <span class="u-icon">📸</span>
+          <span class="u-text"><strong>출발 인증 사진 업로드</strong></span>
+        </label>
+        <input class="upload-input" type="file" id="fi-c2-0" accept="image/*" capture="environment" multiple onchange="addPhotos(this,'ua-c2-0')">
+        <div class="preview-grid" id="pg-c2-0"></div>
+      </div>
+      <div class="time-row" id="tr-c2-0">🕐 사진 업로드 시각 <span class="auto-time" style="color:#3dba7a;font-weight:700;font-size:15px;font-family:'Gaegu',cursive;">--:--</span><span class="auto-tag" style="display:none;font-size:10px;color:#3dba7a;font-weight:700;margin-left:6px;">자동 입력됨 ✓</span></div>
+      <a class="link-btn green" href="https://docs.google.com/forms/d/1KhwjgbxxK-iF2A9Tfn82k53fyccoKjMdTzz6OitDa6k/viewform" target="_blank" style="margin-top:12px">
+        <span class="li">📝</span>
+        <span class="lt"><strong>미션 완료 → 구글 폼 제출하기</strong></span>
+        <span class="la">↗</span>
+      </a>
+      <p style="font-size:11px;color:#bbb;margin-top:5px">* 반·모둠·이름·장소(출발 인증)·사진을 입력해 제출하세요.</p>
+    </div>
+  </div>
+
+  <div class="sec-hdr"><div class="sec-num">②</div><div class="sec-name">김상옥 열사 동상</div><div class="sec-pts">30점</div></div>
+
+  <div class="mcard">
+    <div class="mcard-hdr"><div class="mcard-num">M2</div><div class="mcard-title">역사 배경</div><span class="tag t-history">📖 역사</span></div>
+    <div class="mcard-body">
+      <div class="hist-box">
+        <div class="hist-label">📚 알고 가기 — 김상옥 열사는 누구?</div>
+        김상옥(1889~1923) 열사는 일제강점기 독립운동가로, <strong>1923년 1월 종로경찰서에 폭탄을 투척</strong>하여 일본 경찰에 큰 타격을 입혔습니다. 이후 일본 경찰 수백 명에 맞서 <strong>홀로 시가전</strong>을 벌이다 끝내 순국한 영웅으로, 그의 의거는 일제 식민 통치에 항거한 가장 용감한 독립운동 중 하나로 기록됩니다.
+      </div>
+      <a class="link-btn" href="https://ko.wikipedia.org/wiki/%EA%B9%80%EC%83%81%EC%98%A5" target="_blank">
+        <span class="li">🔍</span><span class="lt">김상옥 열사 더 알아보기</span><span class="la">↗</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="mcard">
+    <div class="mcard-hdr"><div class="mcard-num">M3</div><div class="mcard-title">김상옥 열사 동상 앞 단체사진</div><span class="tag t-photo">📷 사진</span></div>
+    <div class="mcard-body">
+      <ul class="mlist">
+        <li data-i="📷">김상옥 열사 <strong>동상이 잘 보이도록</strong> 모둠원 전원이 함께 사진을 찍으세요!</li>
+        <li data-i="🎖️">동상 앞 안내문을 읽고 열사의 의거 연도를 기억해 두세요.</li>
+      </ul>
+      <div class="upload-area" id="ua-c2-3">
+        <label class="upload-lbl" for="fi-c2-3">
+          <span class="u-icon">📸</span>
+          <span class="u-text"><strong>동상 앞 단체사진 업로드</strong></span>
+        </label>
+        <input class="upload-input" type="file" id="fi-c2-3" accept="image/*" capture="environment" multiple onchange="addPhotos(this,'ua-c2-3')">
+        <div class="preview-grid" id="pg-c2-3"></div>
+      </div>
+      <div class="time-row" id="tr-c2-3">🕐 사진 업로드 시각 <span class="auto-time" style="color:#3dba7a;font-weight:700;font-size:15px;font-family:'Gaegu',cursive;">--:--</span><span class="auto-tag" style="display:none;font-size:10px;color:#3dba7a;font-weight:700;margin-left:6px;">자동 입력됨 ✓</span></div>
+      <a class="link-btn green" href="https://docs.google.com/forms/d/1KhwjgbxxK-iF2A9Tfn82k53fyccoKjMdTzz6OitDa6k/viewform" target="_blank" style="margin-top:12px">
+        <span class="li">📝</span>
+        <span class="lt"><strong>미션 완료 → 구글 폼 제출하기</strong></span>
+        <span class="la">↗</span>
+      </a>
+      <p style="font-size:11px;color:#bbb;margin-top:5px">* 반·모둠·이름·장소(김상옥 열사 동상)·사진을 입력해 제출하세요.</p>
+    </div>
+  </div>
+
+  <div class="sec-hdr"><div class="sec-num">③</div><div class="sec-name">명륜당 (성균관대학교)</div><div class="sec-pts">30점</div></div>
+
+  <div class="mcard">
+    <div class="mcard-hdr"><div class="mcard-num">M4</div><div class="mcard-title">역사 배경</div><span class="tag t-history">📖 역사</span></div>
+    <div class="mcard-body">
+      <div class="hist-box">
+        <div class="hist-label">📚 알고 가기 — 명륜당이란?</div>
+        명륜당(明倫堂)은 조선시대 최고 국립교육기관 <strong>성균관</strong>의 중심 강당으로, <em>'인간의 도리를 밝힌다'</em>는 뜻을 담고 있습니다. 현재 <strong>보물 제141호</strong>로 지정되어 있으며 500년 이상의 역사를 자랑합니다.
+      </div>
+      <a class="link-btn" href="https://ko.wikipedia.org/wiki/%EC%84%B1%EA%B7%A0%EA%B4%80" target="_blank">
+        <span class="li">🔍</span><span class="lt">성균관 · 명륜당 더 알아보기</span><span class="la">↗</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="mcard">
+    <div class="mcard-hdr"><div class="mcard-num">M5</div><div class="mcard-title">명륜당 앞 단체사진</div><span class="tag t-photo">📷 사진</span></div>
+    <div class="mcard-body">
+      <ul class="mlist">
+        <li data-i="📷">명륜당 <strong>현판이 보이도록</strong> 모둠원 전원 단체사진을 찍으세요!</li>
+        <li data-i="🌳">마당의 <strong>은행나무 앞</strong>에서도 함께 사진을 찍으세요.</li>
+      </ul>
+      <div class="upload-area" id="ua-c2-1">
+        <label class="upload-lbl" for="fi-c2-1">
+          <span class="u-icon">📸</span>
+          <span class="u-text"><strong>사진 업로드 (현판 + 은행나무)</strong></span>
+        </label>
+        <input class="upload-input" type="file" id="fi-c2-1" accept="image/*" capture="environment" multiple onchange="addPhotos(this,'ua-c2-1')">
+        <div class="preview-grid" id="pg-c2-1"></div>
+      </div>
+      <div class="time-row" id="tr-c2-1">🕐 사진 업로드 시각 <span class="auto-time" style="color:#3dba7a;font-weight:700;font-size:15px;font-family:'Gaegu',cursive;">--:--</span><span class="auto-tag" style="display:none;font-size:10px;color:#3dba7a;font-weight:700;margin-left:6px;">자동 입력됨 ✓</span></div>
+      <a class="link-btn green" href="https://docs.google.com/forms/d/1KhwjgbxxK-iF2A9Tfn82k53fyccoKjMdTzz6OitDa6k/viewform" target="_blank" style="margin-top:12px">
+        <span class="li">📝</span>
+        <span class="lt"><strong>미션 완료 → 구글 폼 제출하기</strong></span>
+        <span class="la">↗</span>
+      </a>
+      <p style="font-size:11px;color:#bbb;margin-top:5px">* 반·모둠·이름·장소(명륜당)·사진을 입력해 제출하세요.</p>
+    </div>
+  </div>
+
+  <div class="sec-hdr"><div class="sec-num">④</div><div class="sec-name">점심 식사 미션</div></div>
+
+  <div class="mcard">
+    <div class="mcard-hdr"><div class="mcard-num">M6</div><div class="mcard-title">식사 메뉴 사진</div><span class="tag t-photo">📷 사진</span></div>
+    <div class="mcard-body">
+      <ul class="mlist">
+        <li data-i="📷">오늘 점심 <strong>식사 메뉴</strong>가 잘 보이도록 사진 1장을 찍으세요!</li>
+      </ul>
+      <div class="upload-area" id="ua-c2-lunch-menu">
+        <label class="upload-lbl" for="fi-c2-lunch-menu">
+          <span class="u-icon">🍱</span>
+          <span class="u-text"><strong>메뉴 사진 1장 업로드</strong></span>
+        </label>
+        <input class="upload-input" type="file" id="fi-c2-lunch-menu" accept="image/*" capture="environment" multiple onchange="addPhotos(this,'ua-c2-lunch-menu')">
+        <div class="preview-grid" id="pg-c2-lunch-menu"></div>
+      </div>
+      <div class="time-row" id="tr-c2-lunch-menu">🕐 사진 업로드 시각 <span class="auto-time" style="color:#3dba7a;font-weight:700;font-size:15px;font-family:'Gaegu',cursive;">--:--</span><span class="auto-tag" style="display:none;font-size:10px;color:#3dba7a;font-weight:700;margin-left:6px;">자동 입력됨 ✓</span></div>
+      <a class="link-btn green" href="https://docs.google.com/forms/d/1KhwjgbxxK-iF2A9Tfn82k53fyccoKjMdTzz6OitDa6k/viewform" target="_blank" style="margin-top:12px">
+        <span class="li">📝</span>
+        <span class="lt"><strong>미션 완료 → 구글 폼 제출하기</strong></span>
+        <span class="la">↗</span>
+      </a>
+      <p style="font-size:11px;color:#bbb;margin-top:5px">* 반·모둠·이름·장소(식사 메뉴)·사진을 입력해 제출하세요.</p>
+    </div>
+  </div>
+
+  <div class="mcard">
+    <div class="mcard-hdr"><div class="mcard-num">M7</div><div class="mcard-title">단체 식사 사진</div><span class="tag t-photo">📷 사진</span></div>
+    <div class="mcard-body">
+      <ul class="mlist">
+        <li data-i="📷">모둠원이 <strong>함께 밥 먹는 모습</strong>을 사진 1장으로 찍으세요! 😋</li>
+      </ul>
+      <div class="upload-area" id="ua-c2-lunch-eat">
+        <label class="upload-lbl" for="fi-c2-lunch-eat">
+          <span class="u-icon">🥢</span>
+          <span class="u-text"><strong>단체 식사 사진 1장 업로드</strong></span>
+        </label>
+        <input class="upload-input" type="file" id="fi-c2-lunch-eat" accept="image/*" capture="environment" multiple onchange="addPhotos(this,'ua-c2-lunch-eat')">
+        <div class="preview-grid" id="pg-c2-lunch-eat"></div>
+      </div>
+      <div class="time-row" id="tr-c2-lunch-eat">🕐 사진 업로드 시각 <span class="auto-time" style="color:#3dba7a;font-weight:700;font-size:15px;font-family:'Gaegu',cursive;">--:--</span><span class="auto-tag" style="display:none;font-size:10px;color:#3dba7a;font-weight:700;margin-left:6px;">자동 입력됨 ✓</span></div>
+      <a class="link-btn green" href="https://docs.google.com/forms/d/1KhwjgbxxK-iF2A9Tfn82k53fyccoKjMdTzz6OitDa6k/viewform" target="_blank" style="margin-top:12px">
+        <span class="li">📝</span>
+        <span class="lt"><strong>미션 완료 → 구글 폼 제출하기</strong></span>
+        <span class="la">↗</span>
+      </a>
+      <p style="font-size:11px;color:#bbb;margin-top:5px">* 반·모둠·이름·장소(점심식사)·사진을 입력해 제출하세요.</p>
+    </div>
+  </div>
+
+  <div class="sec-hdr"><div class="sec-num">⑤</div><div class="sec-name">범계역 도착</div><div class="sec-pts">집결</div></div>
+
+  <div class="mcard">
+    <div class="mcard-hdr"><div class="mcard-num">M8</div><div class="mcard-title">범계역 모둠 단체사진</div><span class="tag t-photo">📷 사진</span></div>
+    <div class="mcard-body">
+      <p style="font-size:13px;color:#555;margin-bottom:4px">범계역 <strong>역 표지판</strong>이 보이도록 모둠원 전원 단체사진을 찍으세요!</p>
+      <div class="upload-area" id="ua-c2-4">
+        <label class="upload-lbl" for="fi-c2-4">
+          <span class="u-icon">📸</span>
+          <span class="u-text"><strong>도착 인증 사진 업로드</strong></span>
+        </label>
+        <input class="upload-input" type="file" id="fi-c2-4" accept="image/*" capture="environment" multiple onchange="addPhotos(this,'ua-c2-4')">
+        <div class="preview-grid" id="pg-c2-4"></div>
+      </div>
+      <div class="time-row" id="tr-c2-4">🕐 사진 업로드 시각 <span class="auto-time" style="color:#3dba7a;font-weight:700;font-size:15px;font-family:'Gaegu',cursive;">--:--</span><span class="auto-tag" style="display:none;font-size:10px;color:#3dba7a;font-weight:700;margin-left:6px;">자동 입력됨 ✓</span></div>
+      <a class="link-btn green" href="https://docs.google.com/forms/d/1KhwjgbxxK-iF2A9Tfn82k53fyccoKjMdTzz6OitDa6k/viewform" target="_blank" style="margin-top:12px">
+        <span class="li">📝</span>
+        <span class="lt"><strong>미션 완료 → 구글 폼 제출하기</strong></span>
+        <span class="la">↗</span>
+      </a>
+      <p style="font-size:11px;color:#bbb;margin-top:5px">* 반·모둠·이름·장소(범계역 도착)·사진을 입력해 제출하세요.</p>
+    </div>
+  </div>
+
+</div><!-- /c2 -->
+
+
+
+<script>
+function showTab(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+const QUIZ_ANS={myung:0,hak:1,kim:1};
+function selectQuiz(li,uid){
+  const ul=document.getElementById(uid);
+  if(!ul||ul.dataset.solved==='1')return;
+  const items=Array.from(ul.querySelectorAll('li'));
+  items.forEach(l=>{l.classList.remove('correct','wrong');l.querySelector('input').checked=false;});
+  const chosen=items.indexOf(li);
+  const key=uid.split('-')[1];
+  const correct=QUIZ_ANS[key];
+  const res=document.getElementById('res-'+key+'-'+uid.split('-')[2]);
+  li.querySelector('input').checked=true;
+  if(chosen===correct){
+    li.classList.add('correct');
+    if(res){res.className='quiz-result ok';res.textContent='🎉 정답입니다! '+li.textContent.trim();}
+    ul.dataset.solved='1';
+  }else{
+    li.classList.add('wrong');
+    items[correct].classList.add('correct');
+    if(res){res.className='quiz-result bad';res.textContent='❌ 오답! 정답: '+items[correct].textContent.trim();}
+    ul.dataset.solved='1';
+  }
+}
+function addPhotos(input,areaId){
+  const area=document.getElementById(areaId);
+  const grid=area.querySelector('.preview-grid');
+  Array.from(input.files).forEach(file=>{
+    const reader=new FileReader();
+    reader.onload=e=>{
+      const item=document.createElement('div');
+      item.className='preview-item';
+      item.innerHTML=`<img src="${e.target.result}" alt="사진"><button class="preview-del" onclick="this.parentElement.remove();countPhotos('${areaId}')">×</button>`;
+      grid.appendChild(item);
+      countPhotos(areaId);
+      const lbl=area.querySelector('.upload-lbl');
+      lbl.style.padding='10px 14px';
+      const ic=lbl.querySelector('.u-icon');
+      if(ic)ic.style.fontSize='20px';
+      const now=new Date();
+      const hh=String(now.getHours()).padStart(2,'0');
+      const mm=String(now.getMinutes()).padStart(2,'0');
+      const trId=areaId.replace('ua-','tr-');
+      const trEl=document.getElementById(trId);
+      if(trEl&&!trEl.dataset.set){
+        const ts=trEl.querySelector('.auto-time');
+        const tg=trEl.querySelector('.auto-tag');
+        if(ts)ts.textContent=hh+':'+mm;
+        if(tg)tg.style.display='inline';
+        trEl.dataset.set='1';
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+}
+function countPhotos(areaId){
+  const area=document.getElementById(areaId);
+  const n=area.querySelectorAll('.preview-item').length;
+  let cnt=area.querySelector('.upload-count');
+  if(!cnt){cnt=document.createElement('div');cnt.className='upload-count';area.appendChild(cnt);}
+  cnt.textContent=n+'장 업로드됨';
+}
+</script>
+
+</body>
+</html>
